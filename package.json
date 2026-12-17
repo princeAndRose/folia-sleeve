@@ -1,0 +1,14 @@
+{
+  "name": "folia-sleeve",
+  "version": "0.3.0",
+  "description": "留声卡 — 为 Folia 桌面歌词打造的极简无歌词桌面音乐卡片模组",
+  "license": "MIT",
+  "private": true,
+  "repository": "github:princeAndRose/folia-sleeve",
+  "bugs": "https://github.com/princeAndRose/folia-sleeve/issues",
+  "keywords": ["folia", "folium", "music-widget", "macos", "vinyl", "desktop-card"],
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "package": "python3 package_mod.py"
+  }
+}

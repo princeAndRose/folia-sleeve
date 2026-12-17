@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <title>留声卡 Showcase</title>
+    <style>
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      [hidden] { display: none !important; }
+      html, body {
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif;
+        color: #f4eee5;
+        background:
+          radial-gradient(circle at 14% 18%, rgba(224, 130, 74, 0.16), transparent 44%),
+          radial-gradient(circle at 88% 82%, rgba(74, 138, 198, 0.18), transparent 48%),
+          linear-gradient(145deg, #161820 0%, #11141c 100%);
+      }
+      .board {
+        width: 100%;
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: space-evenly;
+        padding: 20px 36px;
+      }
+      .col {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+      }
+      .col iframe {
+        border: 0;
+        background: transparent;
+        display: block;
+      }
+      .label {
+        font-size: 13px;
+        color: rgba(244, 238, 229, 0.72);
+        letter-spacing: 0.04em;
+      }
+      .arrow {
+        font-size: 22px;
+        color: rgba(240, 181, 133, 0.48);
+        margin-bottom: 24px;
+      }
+    </style>
+    <script>
+      document.addEventListener('DOMContentLoaded', () => {
+        const mode = new URLSearchParams(location.search).get('mode') || 'elastic';
+        document.querySelectorAll('.board').forEach((el) => {
+          el.hidden = el.dataset.mode !== mode;
+        });
+      });
+    </script>
+  </head>
+  <body>
+    <!-- Showcase 1: Elastic Poster (Idle -> Expanded -> Dark Queue -> Light Queue) -->
+    <div class="board" data-mode="elastic">
+      <div class="col">
+        <iframe src="./harness.html?variant=square&open=0&track=0&playing=1&liked=1&bg=transparent" width="294" height="294" style="transform:scale(0.88);transform-origin:center;margin:-18px;"></iframe>
+        <div class="label">常态 1:1 海报 · 悬浮唱臂</div>
+      </div>
+      <div class="arrow">→</div>
+      <div class="col">
+        <iframe src="./harness.html?variant=square&open=1&track=0&playing=1&liked=1&loop=one&bg=transparent" width="294" height="378" style="transform:scale(0.88);transform-origin:center;margin:-22px -16px;"></iframe>
+        <div class="label">悬停流光融色展开</div>
+      </div>
+      <div class="arrow">→</div>
+      <div class="col">
+        <iframe src="./harness.html?variant=square&open=1&queue=1&track=0&playing=1&liked=1&loop=all&bg=transparent" width="294" height="378" style="transform:scale(0.88);transform-origin:center;margin:-22px -16px;"></iframe>
+        <div class="label">背面曲目单（深色封面）</div>
+      </div>
+      <div class="col">
+        <iframe src="./harness.html?variant=square&open=1&queue=1&track=3&playing=1&liked=0&loop=one&bg=transparent" width="294" height="378" style="transform:scale(0.88);transform-origin:center;margin:-22px -16px;"></iframe>
+        <div class="label">浅色纸感自适应</div>
+      </div>
+    </div>
+
+    <!-- Showcase 2: Edge Vinyl (Orbit Dock -> Pulled Slipcase + Tonearm -> Back-Sleeve Queue) -->
+    <div class="board" data-mode="edge" hidden>
+      <div class="col" style="padding-left:18px;">
+        <div style="width:170px;height:256px;border-radius:14px;border:1px solid rgba(255,255,255,0.1);background:linear-gradient(160deg,#1c202a,#141720);position:relative;overflow:hidden;display:flex;justify-content:flex-end;align-items:center;">
+          <iframe src="./harness.html?variant=edge&open=0&track=1&etch=orbit&playing=1&liked=1&bg=transparent" width="85" height="256"></iframe>
+        </div>
+        <div class="label">专注贴边 · 弧形蚀刻黑胶</div>
+      </div>
+      <div class="arrow">→</div>
+      <div class="col">
+        <iframe src="./harness.html?variant=edge&open=1&track=1&etch=fixed&playing=1&liked=1&loop=all&bg=transparent" width="358" height="256"></iframe>
+        <div class="label">悬停抽出封套 · 悬浮唱臂</div>
+      </div>
+      <div class="arrow">→</div>
+      <div class="col">
+        <iframe src="./harness.html?variant=edge&open=1&queue=1&track=1&etch=fixed&playing=1&liked=1&loop=all&bg=transparent" width="358" height="256"></iframe>
+        <div class="label">背面曲目单 · 唱臂柔光退让</div>
+      </div>
+    </div>
+
+    <!-- Showcase 3: Horizontal Strip Drawer + Persistent Mini Dock + Portrait Turntable -->
+    <div class="board" data-mode="compact" hidden>
+      <div class="col">
+        <iframe src="./harness.html?variant=strip&open=0&queue=1&track=0&playing=1&liked=1&loop=one&bg=transparent" width="414" height="320"></iframe>
+        <div class="label">横向卡片 · 滑出队列抽屉</div>
+      </div>
+      <div class="col">
+        <iframe src="./harness.html?variant=remote&compact=keys&open=1&queue=1&track=2&playing=1&liked=1&loop=all&bg=transparent" width="242" height="372"></iframe>
+        <div class="label">常驻遥控器 · 展开与队列</div>
+      </div>
+      <div class="col">
+        <iframe src="./harness.html?variant=portrait&deck=flat&open=0&track=1&playing=1&liked=1&loop=all&bg=transparent" width="300" height="373"></iframe>
+        <div class="label">封面竖卡 · 唱机模式</div>
+      </div>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <title>留声卡 0.3.0 预览图</title>
+    <style>
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      html, body {
+        width: 1280px;
+        height: 720px;
+        overflow: hidden;
+        font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif;
+        color: #f7efe2;
+        background:
+          radial-gradient(circle at 18% 22%, rgba(212, 118, 72, 0.22), transparent 46%),
+          radial-gradient(circle at 86% 78%, rgba(68, 128, 186, 0.24), transparent 50%),
+          linear-gradient(135deg, #1b171b 0%, #151923 55%, #121824 100%);
+      }
+      .wrap {
+        position: relative;
+        width: 1280px;
+        height: 720px;
+        padding: 30px 52px;
+      }
+      .head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 16px;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .brand img {
+        width: 38px;
+        height: 38px;
+        display: block;
+      }
+      .brand strong {
+        font-size: 24px;
+        font-weight: 680;
+        letter-spacing: 0.04em;
+      }
+      .brand span {
+        font-size: 13px;
+        color: rgba(247, 239, 226, 0.56);
+        letter-spacing: 0.04em;
+        margin-left: 2px;
+      }
+      .ver {
+        font-size: 12.5px;
+        letter-spacing: 0.18em;
+        color: rgba(247, 239, 226, 0.62);
+      }
+      .stage {
+        position: relative;
+        width: 100%;
+        height: 604px;
+      }
+      .shot {
+        position: absolute;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+      }
+      .shot iframe {
+        border: 0;
+        background: transparent;
+        display: block;
+      }
+      .cap {
+        font-size: 13px;
+        color: rgba(247, 239, 226, 0.74);
+        letter-spacing: 0.05em;
+      }
+      .cap b {
+        font-style: italic;
+        font-family: Georgia, serif;
+        color: #f0b585;
+        margin-right: 6px;
+        font-weight: 500;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <div class="head">
+        <div class="brand">
+          <img src="../docs/assets/icon.png" alt="留声卡" />
+          <strong>留声卡</strong>
+          <span>桌面无歌词音乐卡片</span>
+        </div>
+        <div class="ver">FOLIA MOD ──── v0.3.0</div>
+      </div>
+      <div class="stage">
+        <!-- 01 Elastic Poster Idle (with floating tonearm!) -->
+        <div class="shot" style="left: 16px; top: 32px;">
+          <iframe src="./harness.html?variant=square&open=0&track=0&playing=1&liked=1&bg=transparent" width="294" height="294"></iframe>
+          <div class="cap"><b>01</b>弹性海报 · 悬浮唱臂常态</div>
+        </div>
+        <!-- 01b Elastic Poster Expanded (2D Ambient Bleed 3-row!) -->
+        <div class="shot" style="left: 332px; top: 6px;">
+          <iframe src="./harness.html?variant=square&open=1&track=0&playing=1&liked=1&loop=one&bg=transparent" width="294" height="378"></iframe>
+          <div class="cap"><b>01+</b>流光融色展开 · 播放模式与曲目单</div>
+        </div>
+        <!-- 02 Edge Curved-Etched Slipcase + Docked Orbit Vinyl -->
+        <div class="shot" style="left: 658px; top: 42px;">
+          <iframe src="./harness.html?variant=edge&open=1&track=1&etch=fixed&playing=1&liked=1&loop=all&bg=transparent" width="358" height="256"></iframe>
+          <div class="cap"><b>02</b>弧形贴边黑胶 · 抽出封套</div>
+        </div>
+        <div class="shot" style="right: -52px; top: 42px;">
+          <iframe src="./harness.html?variant=edge&open=0&track=1&etch=orbit&playing=1&liked=1&bg=transparent" width="85" height="256"></iframe>
+        </div>
+        <!-- Bottom Row: Horizontal Strip + Persistent Mini Dock + Compact Portrait -->
+        <div class="shot" style="left: 26px; top: 446px;">
+          <iframe src="./harness.html?variant=strip&open=0&track=3&playing=1&liked=1&loop=all&bg=transparent" width="414" height="90"></iframe>
+          <div class="cap"><b>03</b>横向卡片</div>
+        </div>
+        <div class="shot" style="left: 486px; top: 456px;">
+          <iframe src="./harness.html?variant=remote&compact=keys&open=0&track=4&playing=1&liked=1&bg=transparent" width="242" height="72"></iframe>
+          <div class="cap"><b>04</b>常驻遥控器</div>
+        </div>
+        <div class="shot" style="left: 774px; top: 340px;">
+          <iframe src="./harness.html?variant=portrait&deck=plain&open=0&track=2&playing=1&liked=1&loop=one&bg=transparent" width="238" height="282" style="transform:scale(0.76);transform-origin:top center;margin-bottom:-66px;"></iframe>
+          <div class="cap"><b>05</b>封面竖卡（含 3D / 俯视唱机）</div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
